@@ -37,11 +37,15 @@ Retrouvez les informations suivantes sur le container lancé précédemment :
 
 ### 2.1. Interagir avec un container
 
-1. A quoi servent les options ```i``` et ```t```dans la commande ci-dessus? 
-2. Chaque container Docker est destiné à exécuter une commande unique.  Quelle est-elle dans ce cas-ci? 
-3. Dans le container, quels sont les processus présents?  Et leurs PIDs? 
-4. Avec quel utilisateur êtes-vous loggé? 
-5. Votre container a-t'il accès à Internet?  Qui est son résolveur? 
+1. A quoi servent les options ```i``` et ```t```dans la commande ci-dessus? <br> ```i``` pour pouvoir interagir avec le container et ```t``` pour faire du terminal un shell
+2. Chaque container Docker est destiné à exécuter une commande unique.  Quelle est-elle dans ce cas-ci? <br> bash
+3. Dans le container, quels sont les processus présents?  Et leurs PIDs? <br> 
+![image](https://github.com/user-attachments/assets/a480fdb3-82af-4331-88de-8efd1bd63dc5)
+
+4. Avec quel utilisateur êtes-vous loggé? <br> root
+5. Votre container a-t'il accès à Internet?  Qui est son résolveur? <br> 
+![image](https://github.com/user-attachments/assets/00ae43e2-8bec-4e60-8d58-adfcc46c39d8)
+
 
 ### 2.2. Inspecter un container
 
