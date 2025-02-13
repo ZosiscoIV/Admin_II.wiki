@@ -27,9 +27,11 @@ Retrouvez les informations suivantes sur le container lancé précédemment :
 
 ### 1.3. Les images 
 
-1. Quelles informations voyez-vous?  Quel est le lien avec ce que vous avez observé auparavant? 
-2. Comparez l'output de cette commande avec la vue correspondante de l'interface graphique.  
-3. Essayez de trouver la commande qui vous permettra de supprimer cette image.  C'est une bonne idée de ne pas conserver les images non utilisées sur votre système de fichiers : même avec la mutualisation de couches, elles prennent de l'espace sur le disque! 
+1. Quelles informations voyez-vous?  Quel est le lien avec ce que vous avez observé auparavant? <br> La liste des images présentes en local
+2. Comparez l'output de cette commande avec la vue correspondante de l'interface graphique. <br> /
+3. Essayez de trouver la commande qui vous permettra de supprimer cette image.  C'est une bonne idée de ne pas conserver les images non utilisées sur votre système de fichiers : même avec la mutualisation de couches, elles prennent de l'espace sur le disque! <br> 
+![image](https://github.com/user-attachments/assets/2eaee567-7e37-4db9-9f19-8c20a6b15d9c)
+
 
 ## 2. Utiliser un container
 
