@@ -85,6 +85,7 @@ Une fois cela fait, le serveur web est accessible depuis l'extérieur du contain
 
 Documentez ici la réalisation des exercices, via des explications et des snapshots. 
 ### 4.1. Démarrer un serveur Web Apache
+![image](https://github.com/user-attachments/assets/8bff4abc-4a99-4160-8b22-9d9dee41f3c6)
 
 
 ### 4.2. Lancer un résolveur Bind dans un container Docker
