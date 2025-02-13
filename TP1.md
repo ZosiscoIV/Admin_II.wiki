@@ -10,18 +10,20 @@ Date de réalisation : 13/02/2025
 
 Pouvez-vous expliquer avec vos mots ce qui s'est passé suite à l'exécution de cette commande? 
 
+Le client Docker recherche en local si l'image ```hello-world``` existe, comme ce n'est pas le cas, il demande au daemon d'aller la lui chercher et puis l'exécute, ce qui produit le message en console "Hello from Docker! <br>
+This message shows that your installation appears to be working correctly."
 
 
 ### 1.2.  Observer un container
 
 
 Retrouvez les informations suivantes sur le container lancé précédemment : 
-1. Quel est son identifiant ? 
-2. Quel est son nom ? 
-3. Quel est son état ? 
-4. Quel est le nom de son image?  Avez-vous vu au point 1.1. d''où cette image provenait?  
-5. Quelle commande le container a-t-il exécuté? 
-6. Si vous avez installer Docker Desktop, pouvez-vous retrouver ces mêmes informations dans l'interface graphique? 
+1. Quel est son identifiant ? <br> b445e112c798
+2. Quel est son nom ? <br> laughing_borg
+3. Quel est son état ? <br> Exited (0) 15 minutes ago
+4. Quel est le nom de son image?  Avez-vous vu au point 1.1. d''où cette image provenait? <br> hello-world | L'image vient du Docker Hub, dans ```library/hello-world```
+5. Quelle commande le container a-t-il exécuté? <br> "/hello"
+6. Si vous avez installer Docker Desktop, pouvez-vous retrouver ces mêmes informations dans l'interface graphique? <br> /
 
 ### 1.3. Les images 
 
