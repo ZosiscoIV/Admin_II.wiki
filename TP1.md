@@ -50,18 +50,30 @@ Retrouvez les informations suivantes sur le container lancé précédemment :
 ### 2.2. Inspecter un container
 
 
-1. Chaque container dispose d'une interface réseau.  Quelle est l'adresse **IP** de l'interface de votre container? 
-2.  Votre container a-t'il des **ports** ouverts?  
+1. Chaque container dispose d'une interface réseau.  Quelle est l'adresse **IP** de l'interface de votre container? <br> 
+![image](https://github.com/user-attachments/assets/bad1f8fc-c3b8-46e0-92dc-f8c93f89ad4c)
+
+2.  Votre container a-t'il des **ports** ouverts?  <br> non : <br>
+![image](https://github.com/user-attachments/assets/b8a146fe-31b9-4a83-b168-66650d4b08ab)
+
 
 
 ### 2.3. Faire tourner un service dans un container
 
 
 
-- Qu'avez-vous observé au niveau des "ports" ?  Expliquez et illustrez votre réponse avec des screenshots. 
+- Qu'avez-vous observé au niveau des "ports" ?  Expliquez et illustrez votre réponse avec des screenshots. <br> Le container est ouvert sur le port 80, comme illustré ci-dessous : <br> ![image](https://github.com/user-attachments/assets/d9f4a4bb-4c8f-49d1-837a-bc7285c22cc2)
+![image](https://github.com/user-attachments/assets/deb43cd5-4f14-4ccb-a2fc-c3d0101d4245) <br>
+la commande ```docker run -p 80:80 --name mon-serveur-web nginx``` permet de mapper le port 80 de la machine hôte (<b>80</b>:80) au port 80 du container (80:<b>80</b>). <br>
+Une fois cela fait, le serveur web est accessible depuis l'extérieur du container : <br>
+![image](https://github.com/user-attachments/assets/b8eca472-f0bf-451b-9866-cc5433c0a2e1)
+
+
 
 
 ## 3. Construire des images
+![image](https://github.com/user-attachments/assets/84b41222-89e0-4335-afe6-55035db83316)
+
 
 ### 3.1. Figer un container 
 
