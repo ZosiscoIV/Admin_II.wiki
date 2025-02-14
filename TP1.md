@@ -90,7 +90,9 @@ Documentez ici la réalisation des exercices, via des explications et des snapsh
 
 ### 4.2. Lancer un résolveur Bind dans un container Docker
 
-1. Quelle configuration avez-vous effectuée au niveau des ports ? 
-2. Qu'avez-vous observé dans la trace Wireshark qui prouve que la configuration est correcte?  Illustrez avec un screenshot de la capture. 
+1. Quelle configuration avez-vous effectuée au niveau des ports ? <br> le port 53 du container est redirigé vers un port libre de l'hôte, le port 53 et 5353 étant déjà occupé, il est ici sur le port 5354
+2. Qu'avez-vous observé dans la trace Wireshark qui prouve que la configuration est correcte?  Illustrez avec un screenshot de la capture. <br> 
+![image](https://github.com/user-attachments/assets/e07f1c41-2c18-494b-a3b4-0011785b2df6)
+
 
 ### 4.3. Container avec script Python
