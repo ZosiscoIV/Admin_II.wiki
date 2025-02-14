@@ -1,1 +1,1 @@
-Welcome to the Admin_II wiki!
+Bienvenue sur le wiki du groupe 2TL2-7!
