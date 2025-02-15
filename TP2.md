@@ -1,0 +1,76 @@
+# TP2 : Suite de la découverte de Docker
+
+Noms des auteurs :  BONTEMS Antoine, SCHOONYANS Ann-Lore, LAMAND Cyril
+Date de réalisation : 14/02/2025
+
+## 1. Les volumes Docker
+
+Documentez les commandes importantes de cette section. <br>
+docker run  -p 80:80 \
+			--name web \ 
+			--mount type=bind,source="$(pwd)"/html,target=/usr/share/nginx/html/ \ 
+			custom-nginx
+<br>Cette commande crée le container en Bind Mount à partir de l'image custom-nginx. On sait donc accéder au serveur web sur le port 80.<br>
+docker run  -p 80:80 \
+			--name web-volume \
+			--mount source=mon-volume,target=/usr/share/nginx/html/ \
+			custom-nginx
+<br>Cette commande utilise le volume Docker pour créer le container à partir de l'image custom-nginx. Le container redirige toute les requêtes du port 80 vers son port 80. 
+
+Quelles sont les différences entre les deux types de volumes utilisés ici ?  Dans quel cas utiliser l'un plutôt que l'autre? <br>
+
+Les Bind Mounts utilisent un chemin du système de fichiers hôte directement et on l'utilise pour le partage de données avec l’hôte, pour le développement et lorsqu’on est certain que le chemin du répertoire partagé de l’hôte existera toujours.
+Les Volumes Docker sont des espaces de stockage gérés par Docker et n'est pas destiné à être atteint par l'hôte. On l'utilise pour partager les données entre différents containers et lorsque les données doivent être stockée à distance.
+
+## 2. Les réseaux Docker
+
+Documentez les commandes importantes de cette section. 
+### 2.1. Réseau par défaut
+
+1.  Quelles sont les interfaces réseau et adresses IP de chaque container? Vous pouvez trouvez cette information soit depuis l'hôte avec un ```docker inspect```(cfr TP1), soit depuis le container lui-même.  Note dans ce dernier cas : Si la commande ```ip addr```n'est pas disponible, installez le package ```iproute2```. <br>
+![image](https://github.com/user-attachments/assets/6576b40c-9f65-4268-bab6-bc0e052a2def)
+L'adresse ip du premier container est 172.17.0.2 et le deuxième, c'est 172.17.0.3.
+2. Les containers peuvent-ils se joindre via ```ping``` ? <br>
+Oui, ils savent se joindre l'un l'autre. <br>
+![image](https://github.com/user-attachments/assets/6076b6d3-9773-4732-80f5-cbc2418f196f)
+
+3. Les containers ont-ils accès à Internet ? <br>
+Oui, ils y ont accès. <br>
+![image](https://github.com/user-attachments/assets/c017b9f9-8291-470d-85f8-12af7a37e05b)
+
+4. Est-ce une bonne idée d'utiliser ce réseau par défaut?  Quels en sont les avantages et les inconvénients ? <br>
+Le réseau bridge est bien pour des réseaux simples mais si l'on de la sécurité il vaut mieux pas l'utiliser vu qu'il peut y avoir d'autres containers dessus. Il est facile à mettre en place, les containers peuvent communiquer entre eux grâce à leur adresse IP et les containers ne sont accessible de l'extérieur. Par contre, il a de moins bonne performances lorsque les réseaux deviennent plus complexes et il n'est pas sécurisé.
+
+### 2.2. Réseaux définis par l'utilisateur 
+
+1. Le nouveau container ajouté sur le réseau ```my-net``` peut-il contacter les deux précédents (liés au réseau bridge par défaut)?  A-t-il accès à Internet? <br>
+Non, il ne peut pas contacter les deux autres containers parce que les deux réseaux sont distincts. Le nouveau réseau a bien accès à internet. <br>
+![image](https://github.com/user-attachments/assets/5891fd17-49c8-4506-a248-20402e7c3f22)
+ 
+2. Quels sont les différences entre ce nouveau réseau et le bridge par défaut?  Quels en sont les avantages et inconvénients ?<br>
+Les différences sont que sur le réseau bridge, les containers partagent tous le même réseau et celui personnalisé est isolé de tous les autres réseaux. Grâce au réseau personnalisé, on peut faire des résolution DNS et il est plus adapté aux configurations complexes.
+
+## 3. Docker-compose
+
+1. Qu'avez-vous observé lors de cette première expérience avec Docker Compose ?  Faites un court bilan sur base de screenshots. 
+2. Documentez les commandes importantes. 
+
+## 4. Exercices récapitulatifs
+
+### 4.1. Mise en application simple
+
+ Votre infrastructure est-elle conforme à ce qui était attendu?  Comment avez-vous pu la valider?  Donnez les commandes utilisées et illustrez le résultat par des screenshots. 
+
+### 4.2. Exemple du cours théorique
+
+1. Dans cette infrastructure, comment les données sont-elles partagées?  Via des Bind Mounts ou des Volumes?  Pourquoi ? 
+2. Quels sont les spécificités de chaque container? 
+3. Une fois démarrée, l'infrastructure est-elle conforme à ce qui était attendu?  Comment avez-vous pu la valider?  Donnez les commandes utilisées et illustrez le résultat par des screenshots. 
+
+
+### 4.3. Exemple du tutoriel Docker
+
+1. Quelles sont vos observations suite à la réalisation de ce tutoriel ? 
+2. Sur quelle base les containers sont-ils lancés ? 
+3. Qu'avez-vous appris de nouveau ? 
+
