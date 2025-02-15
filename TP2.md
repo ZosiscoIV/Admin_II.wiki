@@ -54,12 +54,27 @@ Les différences sont que sur le réseau bridge, les containers partagent tous l
 
 1. Qu'avez-vous observé lors de cette première expérience avec Docker Compose ?  Faites un court bilan sur base de screenshots. 
 2. Documentez les commandes importantes. 
+![image](https://github.com/user-attachments/assets/3284f3ce-720e-422a-a3fc-6142dfd24220)
+![image](https://github.com/user-attachments/assets/6e6c1871-6fab-4c67-8308-5616c9c5a752)
+<br>On voit que les deux containers sont bien en cours d'exécution.<br>
+![image](https://github.com/user-attachments/assets/9980a0f9-5f15-4c25-b59a-ff2f09f01f0f)
+On voit que le volume a bien été créer ainsi que le réseau personnalisé. <br>
+![image](https://github.com/user-attachments/assets/8f1ccdc5-3c57-4aae-9f4c-3d0ca4d39974)
+<br> Mes deux serveurs fonctionnent tous les deux correctement sur leur port (80 et 81).
+![image](https://github.com/user-attachments/assets/99ef83ee-d1dd-4ed5-9cfb-d2026a9195fe)
+<br> Si l'on modifier la page HTML, les deux serveurs donnent correctement la nouvelle page <br>
+![image](https://github.com/user-attachments/assets/942ea095-87db-4372-a35f-eaf129c06a0a)
+<br> On arrive bien à les pinger avec leur nom. <br>
+![image](https://github.com/user-attachments/assets/36fbaa4d-7635-4b5f-b1d9-23f2c95383d4)
+
 
 ## 4. Exercices récapitulatifs
 
 ### 4.1. Mise en application simple
 
  Votre infrastructure est-elle conforme à ce qui était attendu?  Comment avez-vous pu la valider?  Donnez les commandes utilisées et illustrez le résultat par des screenshots. 
+
+
 
 ### 4.2. Exemple du cours théorique
 
