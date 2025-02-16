@@ -95,4 +95,5 @@ Documentez ici la réalisation des exercices, via des explications et des snapsh
 ![image](https://github.com/user-attachments/assets/e07f1c41-2c18-494b-a3b4-0011785b2df6)
 
 
-### 4.3. Container avec script Python
+### 4.3. Container avec script Python <br>
+![image](https://github.com/user-attachments/assets/33afb3da-a7ed-4e84-936d-f5b9d7a61f61)
