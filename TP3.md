@@ -1,8 +1,10 @@
 # TP3 : Sécurisation des VPS
 
-Noms des auteurs :  ....................................
-Date de réalisation : ....................................
-## 
+Noms des auteurs :  BONTEMS Antoine, SCHOONYANS Ann-Lore, LAMAND Cyril
+
+Date de réalisation : 21/02/2025
+
+
 ## 1. Mise en oeuvre de la procédure de sécurisation proposée par OVH
 
 Dans la TODO list ci-dessous, merci d'indiquer ce qui est réalisé et de documenter les commandes que vous avez utilisées (NOTE : Attention à ne pas mettre d'informations sensibles tel que des mots de passe si votre Wiki est accessible publiquement!.  
