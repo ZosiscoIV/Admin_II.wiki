@@ -73,6 +73,28 @@ zone "l2-7.ephec-ti.be." {
   };
 };
 ```
+[Fichier de config](https://github.com/ZosiscoIV/Admin_II/blob/main/named.conf)
+
+```
+$ORIGIN l2-7.ephec-ti.be.
+$TTL 86400
+@       IN      SOA     soa.l2-7.ephec-ti.be.   hostmaster.l2-7.ephec-ti.be. (
+                        2025031401 ; serial
+                        21600      ; refresh after 6 hours
+                        3600       ; retry after 1 hour
+                        604800     ; expire after 1 week
+                        86400 )    ; minimum TTL of 1 day
+
+        IN      NS      l2-7.ephec-ti.be.
+
+soa     IN      A       192.168.0.3
+resolv  IN      A       192.168.0.2
+dhcp    IN      A       192.168.0.1
+www     IN      A       192.168.0.4
+mail    IN      A       192.168.0.5
+```
+[Fichier de zone](https://github.com/ZosiscoIV/Admin_II/blob/main/bitch.zone)
+
 
 - Pour chacune des trois fonctionnalités listées plus haut, quelle(s) instruction(s) permet sa mise en oeuvre? 
 
@@ -82,8 +104,8 @@ zone "l2-7.ephec-ti.be." {
 
 
 
-- Pourquoi interdit-on la récursion ? 
-- Devez-vous configurer une zone inverse pour votre sous-domaine ?  Pourquoi ?  
+- Pourquoi interdit-on la récursion ? Car ça pourrait permettre des attaques par amplifications et que ce n'est pas le rôle du SOA.
+- Devez-vous configurer une zone inverse pour votre sous-domaine ?  Pourquoi ? Pas obligatoirement mais cela rendrait les logs plus lisibles.
 
 
 Reproduisez ici votre fichier ```named.conf``` ainsi que votre fichier de zone.  Indiquez également pour chacun le lien vers la version courante sur le repository.  
