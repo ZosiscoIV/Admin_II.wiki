@@ -15,24 +15,73 @@ Pour pouvoir disposer d'un DNS public, il faut avant tout disposer d'un **nom de
 
 Quelle sera votre hiérarchie de répertoires?  
 
+-> Un User nommé `` moiwesh ``, sur lequel les membres du groupe peuvent se connecter
+
 **Votre repository Github et son Wiki**
 
 Quelle structure allez-vous donner au repository et au wiki ?  
 
+```
+/ 
+│── 📁 config/                 # Fichiers de configuration des services
+│── 📁 scripts/                # Scripts utiles (backup, monitoring, maintenance...)
+│── 📁 docker/                 # Dockerfiles et configurations docker-compose si nécessaire
+│── 📁 docs/                   # Documentation hors wiki
+│── .gitignore                 # Exclusion des fichiers non-souhaité sur le wiki 
+│── README.md                  # Présentation générale du projet
+│── SECURITY.md                # Consignes de sécurité et gestion des accès
+│── LICENSE                    # Licence du projet
+
+```
+
 **Méthode de configuration**
 
 Quelle procédure de gestion des configurations votre groupe a-t'il choisi ? 
+
+GitHub
+
 ### Nom de domaine 
 
-/ 
+```l2-7.ephec-ti.be```
+
 ## 1.2. Mise en place du serveur autoritaire
 
 ### 1.2.1 Premier test du container
 
 Qu'observez-vous comme comportement pré-défini dans ce serveur Bind?  Indiquez vos observations et vos conclusions.  
+![image](https://github.com/user-attachments/assets/9404e1c7-acc9-4a46-9ae6-7613756ea4da)
+
+
 ### 1.2.2. Configuration du mode autoritaire 
 
+```
+options {
+  directory "/var/cache/bind";
+  // version statement for security to avoid hacking known weaknesses
+  // if the real version number is revealed
+  version "not currently available";
+  allow-query { any; };
+  allow-query-cache { none; };
+  recursion no;
+};
+
+zone "l2-7.ephec-ti.be." {
+  type master;
+  file "/etc/bind/bitch.zone";
+  allow-transfer {
+    none;
+  };
+};
+```
+
 - Pour chacune des trois fonctionnalités listées plus haut, quelle(s) instruction(s) permet sa mise en oeuvre? 
+
+   - Interdiction de la récursion et de la mise en cache --> ```allow-query-cache { none; }; recursion no;```
+   - Requêtes acceptées depuis tout l’Internet (nous souhaitons définir une zone publique) --> ```allow-query { any; };```
+   - Définition du serveur en tant que maître de la zone, en lui indiquant le fichier de zone à utiliser. --> ```type master; file "/etc/bind/bitch.zone";```
+
+
+
 - Pourquoi interdit-on la récursion ? 
 - Devez-vous configurer une zone inverse pour votre sous-domaine ?  Pourquoi ?  
 
