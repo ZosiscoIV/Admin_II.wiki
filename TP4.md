@@ -2,6 +2,7 @@
 
 
 Noms des auteurs : BONTEMS Antoine, SCHOONYANS Ann-Lore, LAMAND Cyril 
+
 Date de réalisation : 14/03/2025-21/03/2025
 
 # 1. Installation et configuration de Bind en tant que serveur autoritaire sur un VPS
@@ -135,21 +136,28 @@ ns     IN      A       54.36.183.222
 
 - Montrez via des screenshots que la délégation fonctionne.  
 
+[à faire]
+
 ## 1.4. Validation du serveur autoritaire
 
 - Indiquez le screenshot avec l'état de validation Zonemaster
 - Expliquez avec vos mots ce que signifie chaque test
 - Faites le bilan de cette validation sur votre zone : quels sont les points d'amélioration ?  Si vous pouvez les réalisez, documentez les changements réalisés et montrez bien les screenshots du test de validation Zonemaster avant et après les modifications. 
 
+[à faire]
+
+
 ## 1.5. Pour aller plus loin [facultatif]
 
-Si vous avez mis en place un des bonus proposés, documentez votre travail ici. 
+[à faire]
+
 # 2.  Sécurisation DNSSEC
 
 ## 2.1. Génération des clés et signature de la zone
 
 - Documentez les modifications effectuées
 - Après redémarrage de votre serveur, quels changements observez-vous? 
+
 ## 2.2. Validation de la clé publique via la zone parente
 
 - Documentez la procédure de création du record DS
@@ -158,6 +166,7 @@ Si vous avez mis en place un des bonus proposés, documentez votre travail ici.
 ## 2.3. Tester la sécurisation d'une zone DNS
 
  - Documentez et commentez ici les résultats obtenus en validant votre configuration avec les trois outils mentionnés. 
+
 ## 2.4. Configurer un résolveur pour valider le DNSSEC
 
 - Quelle(s) instruction(s) Bind permettent de contrôler si un résolveur effectue une validation DNSSEC ou non?  
