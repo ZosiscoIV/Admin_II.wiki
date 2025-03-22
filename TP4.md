@@ -2,7 +2,7 @@
 
 
 Noms des auteurs : BONTEMS Antoine, SCHOONYANS Ann-Lore, LAMAND Cyril 
-Date de réalisation : 14/03/2025
+Date de réalisation : 14/03/2025-21/03/2025
 
 # 1. Installation et configuration de Bind en tant que serveur autoritaire sur un VPS
 
@@ -67,7 +67,7 @@ options {
 
 zone "l2-7.ephec-ti.be." {
   type master;
-  file "/etc/bind/bitch.zone";
+  file "/etc/bind/2tl2-7.zone";
   allow-transfer {
     none;
   };
@@ -79,19 +79,16 @@ zone "l2-7.ephec-ti.be." {
 $ORIGIN l2-7.ephec-ti.be.
 $TTL 86400
 @       IN      SOA     soa.l2-7.ephec-ti.be.   hostmaster.l2-7.ephec-ti.be. (
-                        2025031401 ; serial
+                        2025032201 ; serial
                         21600      ; refresh after 6 hours
                         3600       ; retry after 1 hour
                         604800     ; expire after 1 week
                         86400 )    ; minimum TTL of 1 day
 
-        IN      NS      l2-7.ephec-ti.be.
+@       IN      NS      soa.l2-7.ephec-ti.be.
 
-soa     IN      A       192.168.0.3
-resolv  IN      A       192.168.0.2
-dhcp    IN      A       192.168.0.1
-www     IN      A       192.168.0.4
-mail    IN      A       192.168.0.5
+soa     IN      A       54.36.183.222
+www     IN      CNAME   soa
 ```
 [Fichier de zone](https://github.com/ZosiscoIV/Admin_II/blob/main/bitch.zone)
 
@@ -104,16 +101,19 @@ mail    IN      A       192.168.0.5
 
 
 
-- Pourquoi interdit-on la récursion ? Car ça pourrait permettre des attaques par amplifications et que ce n'est pas le rôle du SOA.
-- Devez-vous configurer une zone inverse pour votre sous-domaine ?  Pourquoi ? Pas obligatoirement mais cela rendrait les logs plus lisibles.
+- Pourquoi interdit-on la récursion ? ` Car ça pourrait permettre des attaques par amplifications et que ce n'est pas le rôle du SOA. `
+- Devez-vous configurer une zone inverse pour votre sous-domaine ?  Pourquoi ? ` Pas obligatoirement mais cela rendrait les logs plus lisibles. `
 
 
 Reproduisez ici votre fichier ```named.conf``` ainsi que votre fichier de zone.  Indiquez également pour chacun le lien vers la version courante sur le repository.  
 
 Faites le bilan de la validation : 
-- Quelles commandes avez-vous utilisées? 
+- Quelles commandes avez-vous utilisées? ` named-checkconf et named-checkzone `
 - Quels résultats avez-vous obtenus, et quelles conclusions pouvez-vous en tirer sur le fonctionnement de votre serveur DNS ?  
 - Comment avez-vous configuré les logs ? Y avez-vous bien accès ? 
+![image](https://github.com/user-attachments/assets/9e16faef-0cd8-44d3-a93e-ee6aa55210ec)
+
+
 ## 1.2.3. Construction d'une image pour votre serveur autoritaire
 
 - Documentez votre Dockerfile. 
