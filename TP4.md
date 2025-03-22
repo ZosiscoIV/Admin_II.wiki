@@ -21,18 +21,7 @@ Quelle sera votre hiérarchie de répertoires?
 
 Quelle structure allez-vous donner au repository et au wiki ?  
 
-```
-/ 
-│── 📁 config/                 # Fichiers de configuration des services
-│── 📁 scripts/                # Scripts utiles (backup, monitoring, maintenance...)
-│── 📁 docker/                 # Dockerfiles et configurations docker-compose si nécessaire
-│── 📁 docs/                   # Documentation hors wiki
-│── .gitignore                 # Exclusion des fichiers non-souhaité sur le wiki 
-│── README.md                  # Présentation générale du projet
-│── SECURITY.md                # Consignes de sécurité et gestion des accès
-│── LICENSE                    # Licence du projet
-
-```
+Le repository contient des backups des fichiers de config et le wiki est séparé en rapport par TP
 
 **Méthode de configuration**
 
@@ -90,14 +79,14 @@ $TTL 86400
 soa     IN      A       54.36.183.222
 www     IN      CNAME   soa
 ```
-[Fichier de zone](https://github.com/ZosiscoIV/Admin_II/blob/main/bitch.zone)
+[Fichier de zone](https://github.com/ZosiscoIV/Admin_II/blob/main/2tl2-7.zone)
 
 
 - Pour chacune des trois fonctionnalités listées plus haut, quelle(s) instruction(s) permet sa mise en oeuvre? 
 
    - Interdiction de la récursion et de la mise en cache --> ```allow-query-cache { none; }; recursion no;```
    - Requêtes acceptées depuis tout l’Internet (nous souhaitons définir une zone publique) --> ```allow-query { any; };```
-   - Définition du serveur en tant que maître de la zone, en lui indiquant le fichier de zone à utiliser. --> ```type master; file "/etc/bind/bitch.zone";```
+   - Définition du serveur en tant que maître de la zone, en lui indiquant le fichier de zone à utiliser. --> ```type master; file "/etc/bind/2tl2-7.zone";```
 
 
 
@@ -109,18 +98,41 @@ Reproduisez ici votre fichier ```named.conf``` ainsi que votre fichier de zone. 
 
 Faites le bilan de la validation : 
 - Quelles commandes avez-vous utilisées? ` named-checkconf et named-checkzone `
-- Quels résultats avez-vous obtenus, et quelles conclusions pouvez-vous en tirer sur le fonctionnement de votre serveur DNS ?  
+- Quels résultats avez-vous obtenus, et quelles conclusions pouvez-vous en tirer sur le fonctionnement de votre serveur DNS ?  Il fonctionne
 - Comment avez-vous configuré les logs ? Y avez-vous bien accès ? 
+
 ![image](https://github.com/user-attachments/assets/9e16faef-0cd8-44d3-a93e-ee6aa55210ec)
 
 
 ## 1.2.3. Construction d'une image pour votre serveur autoritaire
 
 - Documentez votre Dockerfile. 
+
+```
+FROM ubuntu/bind9  // image servant de base
+
+COPY ./config/named.conf /etc/bind/named.conf 
+COPY ./config/2tl2-7.zone /etc/bind/2tl2-7.zone  // pour ajouter les fichiers de config dans le docker
+
+RUN apt-get update && apt-get -y install nano // pour chipoter grâce à nano dans le docker
+RUN chown -R bind:bind /etc/bind && chmod -R 777 /etc/bind // pas utile
+
+CMD ["/usr/sbin/named", "-g", "-c", "/etc/bind/named.conf", "-u", "bind"]  // commande pour démarrer le dns dans le docker
+```
 - Comment avez-vous validé votre image ? 
+
+grâce à un ` dig @localhost www.l2-7.ephec.ti.be ` après l'avoir démarrée.
+
+
 ## 1.3. Délégation de la zone
 
-- Indiquez ici les deux Resource Records à transférer à la zone parente
+- Indiquez ici les deux Resource Records à transférer à la zone parente 
+```
+l2-7       IN      NS      ns.l2-7.ephec-ti.be.
+
+ns     IN      A       54.36.183.222
+```
+
 - Montrez via des screenshots que la délégation fonctionne.  
 
 ## 1.4. Validation du serveur autoritaire
