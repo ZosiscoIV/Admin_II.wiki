@@ -52,7 +52,9 @@ Toujours dans le fichier `sshd_config`, il faut modifier la ligne `PermitRootLog
 
 ### Configurer le pare-feu : Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
 
-Il y avait plusieurs moyen d'installer le pare-feu. Certain du groupe ont utiliser `iptable` et d'autres ... .
+Il y avait plusieurs moyen d'installer le pare-feu. Certain du groupe ont utiliser `iptables` et d'autres `ufw`.
+
+Il faut d'abord installer iptables avec la commande `sudo apt-get install iptables`. 
 
 ### Installer Fail2ban et le configurer pour éviter les attaques brute-force sur SSH.  Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
 
