@@ -62,6 +62,11 @@ Il faut d'abord installer iptables avec la commande `sudo apt-get install iptabl
 
 Dans un premier temps il faut l'installer avec la commande `sudo apt install fail2ban`. Cela va nous permettre d'éviter que quelqu'un test plusieurs mot de passe pour essayer d'accéder à notre `vps` en y mettant une limite essai avec un temps défini toute le 3 tentatives.
 
+Voilà les configs que nous utilisons. Ces configurations se trouvent dans le fichier `/etc/fail2ban/jail.local`
+
+![image](https://github.com/user-attachments/assets/eb7e2b80-b79b-454a-8e92-7a75ab3cf72e)
+
+
 ## 2. Mise en place de l'authentification SSH par clé
 
 Tout d'abord il faut récupérer les clés des différents utilisateur (une clé par machine utilisée). Pour cela nous devons chercher la clé dans un fichier où en crée une aléatoirement. Cette clé est une clé publique cela veut dire qu'elle est visible par tout le monde. Cette clé se trouve dans le répertoire `.ssh` et dans le fichier `id_rsa.pub`. .pub vient de "public". Le rsa lui est une méthode de génération de clé. Il exite aussi une clé dans le fichier `id_rsa` mais cette clé est privé. Toute les clés publics des machines des utilisateurs sont ensuite rajouter dans le fichier `authorized_keys` qui se trouve dans le répertoire `.ssh` du `vps`.
