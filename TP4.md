@@ -155,7 +155,13 @@ ns     IN      A       54.36.183.222
 
 ## 2.1. Génération des clés et signature de la zone
 
-- Documentez les modifications effectuées
+- Documentez les modifications effectuées 
+
+```
+inline-signing yes;
+dnssec-policy default;
+```
+
 - Après redémarrage de votre serveur, quels changements observez-vous? 
 
 ## 2.2. Validation de la clé publique via la zone parente
