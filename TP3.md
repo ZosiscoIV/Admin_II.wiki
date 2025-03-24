@@ -62,9 +62,9 @@ Il faut d'abord installer iptables avec la commande `sudo apt-get install iptabl
 
 Dans un premier temps il faut l'installer avec la commande `sudo apt install fail2ban`. Cela va nous permettre d'éviter que quelqu'un test plusieurs mot de passe pour essayer d'accéder à notre `vps` en y mettant une limite essai avec un temps défini toute le 3 tentatives.
 
-Voilà les configs que nous utilisons. Ces configurations se trouvent dans le fichier `/etc/fail2ban/jail.local`
+Voilà les configs que nous utilisons. Ces configurations se trouvent dans le fichier `/etc/fail2ban/jail.local`.
 
-![image](https://github.com/user-attachments/assets/eb7e2b80-b79b-454a-8e92-7a75ab3cf72e)
+![image](https://github.com/user-attachments/assets/27d469e2-3810-433c-b20e-716e90e30096)
 
 
 ## 2. Mise en place de l'authentification SSH par clé
