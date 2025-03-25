@@ -162,7 +162,20 @@ inline-signing yes;
 dnssec-policy default;
 ```
 
+
+```
+dnssec-keygen -a RSASHA256 -b 2048 -f KSK -n ZONE 2tl2-7.zone
+dnssec-keygen -a RSASHA256 -b 1024 -n ZONE 2tl2-7.zone
+```
+
 - Après redémarrage de votre serveur, quels changements observez-vous? 
+  
+  -Un ensemble de fichiers de signatures DNSSEC (*.signed) est généré dans le répertoire de la zone.
+
+  -La zone est automatiquement signée et mise à jour.
+
+  -De nouveaux enregistrements de type RRSIG et NSEC/NSEC3 sont visibles.
+
 
 ## 2.2. Validation de la clé publique via la zone parente
 
@@ -172,6 +185,9 @@ dnssec-policy default;
 ## 2.3. Tester la sécurisation d'une zone DNS
 
  - Documentez et commentez ici les résultats obtenus en validant votre configuration avec les trois outils mentionnés. 
+
+![image](https://github.com/user-attachments/assets/d0fd0d67-ff97-45c6-9647-447bf9a58804)
+
 
 ## 2.4. Configurer un résolveur pour valider le DNSSEC
 
