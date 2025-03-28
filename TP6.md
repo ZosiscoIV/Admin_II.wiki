@@ -12,20 +12,59 @@ Documentez et faites le point ici sur l'état de sécurisation de votre serveur.
 ## 3.1. Isolation de la base de données
 
 - Documentez ici les modifications effectuées sur votre infrastructure pour isoler la base de données.  
-- Etablissez une procédure de validation de l'isolation de la base de données.  
+- Etablissez une procédure de validation de l'isolation de la base de données.
+
+On a mis en place les variables d'environnement ainsi que séparer le réseau en deux parties distinctes dans le docker-compose :
+
+![image](https://github.com/user-attachments/assets/4b0c443e-ec6b-4cdb-86c8-c6786c8cef17)
+
+![image](https://github.com/user-attachments/assets/c518c294-d6ef-4a46-975f-dc0edf61a836)
+
+On peut voir que le web peut faire un ping vers php mais pas vers la db :
+
+![image](https://github.com/user-attachments/assets/0e401225-a07d-48d9-b0bd-9d21fe2d7ea5)
+
+Et le php sait pinguer la db :
+
+![image](https://github.com/user-attachments/assets/89a8280e-57c5-4d21-a0f5-597282f33c8e)
+
+
 
 ## 3.2. Configuration d'un utilisateur non privilégié
 
 - Documentez les modifications effectuées
 - Proposez une procédure de validation du fait que le serveur web ne peut pas effectuer d'opération dangereuse sur la DB. 
+
+On a ajouté dans woodytoys.sql le nouvel utilisateur :
+
+![image](https://github.com/user-attachments/assets/b21b7fa8-8273-4187-8783-42f662988c26)
+
+Ainsi que rajouter le fichier my-resolv.cnf :
+
+![image](https://github.com/user-attachments/assets/3616fa2a-a918-4036-ad75-47a875ce1ba5)
+
+Afin de s'assurer que les privilèges soient corrects on peut réaliser des tests.
+
 ## 3.3.  Backup de la DB
 
 - Documentez la procédure de backup de votre base de données. 
-- Si vous avez réalisé le bonus proposé, documentez-le et prouvez son fonctionnement.    
+On a réalisé cette commande :
+
+docker exec tp6_db_1 mariadb-dump --all-databases -uroot -p"mypass"> /home/moiwesh/tp6/all-databases.sql
+
+Cela permet de faire une sauvegarde de toutes les bases de données qu'on redirige vers /home/moiwesh/tp6 et ce fichier s'appellera all-databases.sql.
+
+![image](https://github.com/user-attachments/assets/e9109c63-5747-45d1-a4b7-b507a08f3425)
+
+- Si vous avez réalisé le bonus proposé, documentez-le et prouvez son fonctionnement.  
+
+  
 
 ## 3.4. Logs de la DB
 
-- Documentez brièvement comment accéder aux logs de la DB. 
+Pour accéder aux logs de la db, on fait : docker logs tp6_db_1 :
+
+![image](https://github.com/user-attachments/assets/e6dc8575-fa3c-49d7-af0c-c423a3895b6c)
 
 # 4. Sécurisation des communications avec HTTPS
 
