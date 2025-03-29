@@ -6,7 +6,7 @@ Date de réalisation : 27/03/2025-30/03/2025
 
 # 2. Sécurisation serveur
 
-Documentez et faites le point ici sur l'état de sécurisation de votre serveur.  
+La sécurisation à bien été réalisée.
 
 # 3. Sécurisation des données
 
