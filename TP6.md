@@ -1,7 +1,8 @@
 # TP6 : Sécurisation du service web public
 
-Noms des auteurs :  ....................................
-Date de réalisation : ....................................
+Noms des auteurs : BONTEMS Antoine, SCHOONYANS Ann-Lore, LAMAND Cyril 
+
+Date de réalisation : 27/03/2025-30/03/2025
 
 # 2. Sécurisation serveur
 
