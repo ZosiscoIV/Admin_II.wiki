@@ -73,7 +73,7 @@ Pour accéder aux logs de la db, on fait : docker logs tp6_db_1 :
 
 ### 4.1.1. Génération du certificat auto-signé avec OpenSSL
 
- - Montrez par un screenshot la mise en place de votre certificat auto-signé.  
+![image](https://github.com/user-attachments/assets/c4888a7c-ad3a-4c7f-b42c-e20da9c8c807)
 
 {: .question }
 >Que pense votre navigateur du certificat utilisé ?  Pourquoi ? Expliquez la problématique qui est ici mise en évidence.  
