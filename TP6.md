@@ -80,26 +80,74 @@ Pour accéder aux logs de la db, on fait : docker logs tp6_db_1 :
 
 ### 4.1.2. Configuration de Nginx en HTTPS pour le virtualhost ```www```
 
-- Documentez la configuration en HTTPS de nginx.  Montrez via des screenshots bien choisi qu'elle est fonctionnelle.  
+Dans le fichier nginx.cnf on a fait en sorte qu'il écoute sur le port 443 et que si on essaye d'accéder à partir du port 80, il était redirigé vers le port sécurisé.
 
+![image](https://github.com/user-attachments/assets/506a7df8-5293-4ca3-843a-b6c1ae17abc6)
+
+Dans le docker-compose, on a fait en sorte qu'il prenne le certificat en compte.
+
+![image](https://github.com/user-attachments/assets/52a62c2e-03e8-4750-a54b-f9d7a445ac61)
+
+On peux voir que le navigateur interprète cela comme une connexion pas privée mais que cela peut quand même fonctionner.
+
+![image](https://github.com/user-attachments/assets/03a0d098-3ce0-4c6a-afa3-f14a1d58f499)
+
+![image](https://github.com/user-attachments/assets/23ba7e39-143f-44c4-9f9b-c24f152b5e37)
 
 ## 4.2. Obtention d'un certificat Let's Encrypt pour le site ```www```
 
 Documentez et prouvez la mise en place du certificat let's Encrypt sur vos virtuals hosts.  
 
-{: .question}
->1. Examinez les logs dans le fichier ```/var/log/letsencrypt/letsencrypt.log```
+1. Examinez les logs dans le fichier ```/var/log/letsencrypt/letsencrypt.log```
 	- Trouvez les trois challenges ACME proposés par let's encrypt, et le token utilisé 
+
+![image](https://github.com/user-attachments/assets/be682527-71c0-4cc8-b163-6a763c7fedf4)
+
 	- Trouvez la configuration nginx temporaire utilisée par certbot pour répondre au challenge
+
+![image](https://github.com/user-attachments/assets/60b06f6c-80e0-4fda-8f71-8a028c5a2a89)
+![image](https://github.com/user-attachments/assets/50476b6d-b6ce-4850-a47f-dc1e1462959b)
+
+
 	- Quelle est l'URL où se trouve le token sur votre serveur nginx? 
+
+![image](https://github.com/user-attachments/assets/1d09ac03-98f5-4d8e-b996-85f193db5b33)
+
 	- Voyez-vous le certificat reçu? De combien de parties se compose-t-il? 
+Il y a 3 parties: 
+
+![image](https://github.com/user-attachments/assets/70bdc8cd-5a75-4f13-aab3-dcf770b83773)
+
 	- Où sont stockés les fichiers du certificat et de la clé privée générées par ```certbot```?
+
+Ils sont stockés dans etc/letsencrypt/live/www.l2-7.ephec-ti.be
+
 >2. Vérifiez votre configuration ```nginx```: qu'est ce qui a changé? 
+![image](https://github.com/user-attachments/assets/2b33bdc1-42a3-44e2-bb4f-a39bb76ab98f)
+
 >3. Vérifiez si votre site web possède à présent un certificat signé par Let's Encrypt et s'il est accepté par votre navigateur
+
+![image](https://github.com/user-attachments/assets/8dac0c11-30d8-4000-a240-b2c688a6f78e)
+
 >4. Examinez le certificat reçu avec l'outil OpenSSL, et identifiez les champs indiquant la signature du CA. 
+
+![image](https://github.com/user-attachments/assets/892ccb87-9dfb-4167-bc7b-df8a40e5ea57)
+
 >5. Vérifiez également le statut HTTPS du second Virtual Host : ```blog.lx-y.ephec-ti.be```.  Que se passe-t-il?  Comment pouvez-vous corriger ça ? 
 
+On voit que on départ le blog est défini comme non sécurisé.
 
+![image](https://github.com/user-attachments/assets/13c54a99-7ea0-4ec5-b680-379a22ac4381)
+
+Pour cela, on doit lui créer aussi un certificat : 
+
+![image](https://github.com/user-attachments/assets/f6fe3c42-e485-42d6-9a94-89f45c09497f)
+
+![image](https://github.com/user-attachments/assets/5bb72b33-cb05-481f-ac2f-e8fd94c0fcc0)
+
+On peut voir que cela fonctionne :
+
+![image](https://github.com/user-attachments/assets/afc2592a-dbec-415f-97cd-fca331faa105)
 
 ## 4.3.  Obtention manuelle d'un certificat pour le domaine
 
