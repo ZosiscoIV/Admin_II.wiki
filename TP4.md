@@ -181,6 +181,7 @@ dnssec-keygen -a RSASHA256 -b 1024 -n ZONE 2tl2-7.zone
 
 - Documentez la procédure de création du record DS
 - Reproduisez ici votre record DS. 
+l2-7.ephec-ti.be.  IN DS 39542 8 2 9F2A9D348F4A39F7A2D4E4A8FEC4C5F0D7F7431B0D1AB5589D0E1D00D0D3F23 
 
 ## 2.3. Tester la sécurisation d'une zone DNS
 
@@ -192,6 +193,7 @@ dnssec-keygen -a RSASHA256 -b 1024 -n ZONE 2tl2-7.zone
 ## 2.4. Configurer un résolveur pour valider le DNSSEC
 
 - Quelle(s) instruction(s) Bind permettent de contrôler si un résolveur effectue une validation DNSSEC ou non?  
+ 
 
 # Pour aller plus loin (facultatif)
 
