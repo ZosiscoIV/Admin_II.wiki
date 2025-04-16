@@ -63,9 +63,17 @@ Le format est MalDir :
 ### Réponses aux questions
 
 - Indiquez et analyser les ports ouverts pour le chiffrement du mail
+
+Les ports qui sont ouverts sont le 465 pour SMTP et le 993 pour IMAP
 - Analysez votre capture WiresharkDémarrez une capture Wireshark sur votre poste client avant d'envoyer un message depuis un compte de votre domaine, puis de le recevoir.  
 	- Pour l'envoi, quel est le numéro de port utilisé?  S'agit-il de TLS implicite ou explicite (voir STARTTLS) ?
-	- Même question pour la réception.  
+	- Même question pour la réception. 
+Les ports utilisés sont le 465 et 993 et donc c'est du TLS implicite :
+
+![image](https://github.com/user-attachments/assets/59b67808-bb5c-4b5d-97ff-6536bc1eb286)
+
+![image](https://github.com/user-attachments/assets/7f867439-93e7-4b40-b413-15a6f871c831)
+
 
 ### Bonus
 Documentez les éventuels bonus mis en place.  
@@ -74,11 +82,32 @@ Documentez les éventuels bonus mis en place.
 
 ### 2.2.1. L'alignement des records MX-PTR-A 
 
-Documentez et commentez le résultat MXToolbox de cette étape.  
+Documentez et commentez le résultat MXToolbox de cette étape.
+
+On voit que pour le premier DMARC n'est pas reconnu vu qu'il n'a pas été mis place pour le moment. Aussi non le DNS sait correctement retrouver l'adresse IP qui lui est associée et inversement.
+
+![image](https://github.com/user-attachments/assets/721b77e7-a6b1-4ac9-beda-b67fd678f588)
+
+![image](https://github.com/user-attachments/assets/0b06fd3e-0f8b-43bf-90dd-19699c40442d)
+
+![image](https://github.com/user-attachments/assets/ceddf432-00f4-47ec-9148-49d90403d7ae)
+
 ### 2.2.2. SPF
 
-- Documentez et commentez le résultat MXToolbox de cette étape.  
-- Indiquez les résultats de l'envoi d'un mail vers une adresse extérieure.  
+- Documentez et commentez le résultat MXToolbox de cette étape.
+
+![image](https://github.com/user-attachments/assets/88befdb4-b939-4a17-b97f-6e16205f87b5)
+
+Cela montre que SPF est bien pris en compte et donc que seul le record MX peut envoyer des mails et les autres sont rejeter.
+
+![image](https://github.com/user-attachments/assets/69b4f3d8-2030-421a-b4ac-37840fd36ede)
+
+- Indiquez les résultats de l'envoi d'un mail vers une adresse extérieure.
+
+Cela signifie que SPF fonctionne et que l'iIP de mon domaine est bien reconnu pour envoyer des mails.
+
+![image](https://github.com/user-attachments/assets/c629fcb6-430e-4f80-999b-2f78aaad13f1)
+
 
 ### 2.2.3. DKIM
 
