@@ -152,6 +152,8 @@ L’outil MxToolbox Domain Health signale une absence de DMARC car il teste par 
 
 ![image](https://github.com/user-attachments/assets/ca45c9a3-144b-4227-8aec-c7102e5e4087)
 
+![image](https://github.com/user-attachments/assets/52d6bc80-7f7a-4901-b78d-578930b67d4d)
+
 - Montrez le score SpamAssassin et commentez-le.  Comment l'optimiser?  
 
 On a obtenu un score de 0.207 avec l’outil SpamAssassin, ce qui est très bas, donc ça veut dire que mon mail n’est pas considéré comme du spam. Le test a bien vu que le mail était signé avec DKIM, mais il dit que la signature n’est pas complètement valide.
@@ -161,9 +163,22 @@ On a obtenu un score de 0.207 avec l’outil SpamAssassin, ce qui est très bas,
 ![image](https://github.com/user-attachments/assets/68abe7d7-1886-4a81-b223-65c01a9c00c5)
 ## 2.3. Filtrage du spam
 
-- Documentez brièvement l'activation et la configuration de SpamAssassin.  
+- Documentez brièvement l'activation et la configuration de SpamAssassin.
+
+On a mis la variable d’environnement à 1 et relancer le docker.
+
+![image](https://github.com/user-attachments/assets/c3e5100c-af48-48b4-b6cb-42d21c3e0706)
+
 - Validez son fonctionnement via la réception d'un email valide
+
+![image](https://github.com/user-attachments/assets/4858b595-e159-4a08-a96b-82c114a10106)
+
 - Validez son fonctionnement via la réception d'un email suspect
+
+Le mail apparait dans les spams.
+
+![image](https://github.com/user-attachments/assets/86c4c99a-c0e1-48ca-90b5-05450732ddf1)
+
 
 # 3. Serveur mail secondaire (bonus)
 Si vous avez mis en place un serveur mail secondaire, documentez la configuration choisie.  
