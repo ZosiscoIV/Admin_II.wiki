@@ -142,9 +142,23 @@ L'adresse IP du serveur est bien autorisée à envoyer des mails pour ton domain
 ### 2.2.4. DMARC
 
 
-- Documentez brièvement la mise en place du DMARC et commentez le résultat MXToolbox obtenu.  
+- Documentez brièvement la mise en place du DMARC et commentez le résultat MXToolbox obtenu.
+
+En suivant les instructions du lien, on a obtenu le record DMARC et on peut voir qu'il a été correctement ajouté pour le sous-domaine.
+
+L’outil MxToolbox Domain Health signale une absence de DMARC car il teste par défaut le domaine racine ephec-ti.be. Pour un résultat 100% vert, on peut aussi ajouter un enregistrement _dmarc.ephec-ti.be.
+
+![image](https://github.com/user-attachments/assets/aaaf4d50-2576-429e-82cc-160974c111ed)
+
+![image](https://github.com/user-attachments/assets/ca45c9a3-144b-4227-8aec-c7102e5e4087)
+
 - Montrez le score SpamAssassin et commentez-le.  Comment l'optimiser?  
 
+On a obtenu un score de 0.207 avec l’outil SpamAssassin, ce qui est très bas, donc ça veut dire que mon mail n’est pas considéré comme du spam. Le test a bien vu que le mail était signé avec DKIM, mais il dit que la signature n’est pas complètement valide.
+
+![image](https://github.com/user-attachments/assets/0bf92d7f-473f-4ae4-811b-a9e6f4a11831)
+
+![image](https://github.com/user-attachments/assets/68abe7d7-1886-4a81-b223-65c01a9c00c5)
 ## 2.3. Filtrage du spam
 
 - Documentez brièvement l'activation et la configuration de SpamAssassin.  
