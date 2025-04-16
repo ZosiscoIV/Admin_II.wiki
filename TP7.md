@@ -112,8 +112,32 @@ Cela signifie que SPF fonctionne et que l'iIP de mon domaine est bien reconnu po
 ### 2.2.3. DKIM
 
 - Documentez brièvement les étapes de mise en place du DKIM. 
+
+On a généré des clés :
+
+![image](https://github.com/user-attachments/assets/d7c160b3-8ce1-4d38-81de-49f4a8702e33)
+
+Après on a mis le RR se trouvant dans le fichier mail.txt au niveau de docker dans la config DNS et relancer le docker-compose.
+
+![image](https://github.com/user-attachments/assets/c1c9e569-b609-4077-a596-7c75a5ec23e9)
+
+On peut voir que cela est bien reconnu :
+
+![image](https://github.com/user-attachments/assets/5cbaafaa-027b-4a4a-87d2-ce5c911f79d5)
+
 - Validez cette configuration en montrant un en-tête de mail
-- Montrez et commentez le résultat de l'analyse DKIM Validator. 
+
+Le mail a bien été signé avec DKIM et la signature est valide.
+
+![image](https://github.com/user-attachments/assets/b7d6c2e7-ff68-4807-aae6-e109ccd490b8)
+
+- Montrez et commentez le résultat de l'analyse DKIM Validator.
+
+L'adresse IP du serveur est bien autorisée à envoyer des mails pour ton domaine (SPF), le mail a bien été signé avec DKIM, et la signature est correcte.
+
+![image](https://github.com/user-attachments/assets/f4fad47b-7c67-4eb0-a50b-a9619a94d4d7)
+
+![image](https://github.com/user-attachments/assets/ed439c92-d957-4ce3-ba64-071a4b0bcc39)
 
 ### 2.2.4. DMARC
 
