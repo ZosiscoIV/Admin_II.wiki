@@ -76,7 +76,17 @@ Les ports utilisés sont le 465 et 993 et donc c'est du TLS implicite :
 
 
 ### Bonus
-Documentez les éventuels bonus mis en place.  
+On a précisé à Docker de n'utilisé que du TLS implicite ce qui permet d'être chiffrer dès le début de la connexion :
+
+![image](https://github.com/user-attachments/assets/2107fb0e-48bd-4e4b-ac13-c76241a12b45)
+
+Ensuite, pour nos deux utilisateurs, on a mis en place le chiffrement de bout en bout via PGP :
+
+![image](https://github.com/user-attachments/assets/61bc9c58-c9ce-4431-acc4-75eae73202f4)
+
+![image](https://github.com/user-attachments/assets/42363cc2-8c44-4423-8145-78988ee268fa)
+
+![image](https://github.com/user-attachments/assets/7d4640fc-6f92-4e66-9f16-a7a812ea9df8)
 
 ## 2.2.  Authentification du domaine 
 
