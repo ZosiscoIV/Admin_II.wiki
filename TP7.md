@@ -29,6 +29,7 @@ Accepter les ports au firewall :
 ![image](https://github.com/user-attachments/assets/6e4c2215-5949-4d67-b0d9-be7efbc0a56d)
 
 - Indiquez les tests effectués pour vérifier le bon fonctionnement du service mail, sous forme d'une procédure de validation. 
+
 En créant Thurderbird, on peut vérifier que les mails sont bien reçu :
 
 ![image](https://github.com/user-attachments/assets/c5413647-7e0e-4d54-a710-cba604f1b1e6)
@@ -38,6 +39,7 @@ En créant Thurderbird, on peut vérifier que les mails sont bien reçu :
 ![image](https://github.com/user-attachments/assets/c306409f-caba-4520-880f-8f123ad80e7a)
 
 - Montrez le résultat de cette première évaluation du service mail avec MXToolbox. 
+
 ![image](https://github.com/user-attachments/assets/4a4a6efc-6e8b-4cdf-a821-aad188710ca8)
 
 
@@ -65,6 +67,7 @@ Le format est MalDir :
 - Indiquez et analyser les ports ouverts pour le chiffrement du mail
 
 Les ports qui sont ouverts sont le 465 pour SMTP et le 993 pour IMAP
+
 - Analysez votre capture WiresharkDémarrez une capture Wireshark sur votre poste client avant d'envoyer un message depuis un compte de votre domaine, puis de le recevoir.  
 	- Pour l'envoi, quel est le numéro de port utilisé?  S'agit-il de TLS implicite ou explicite (voir STARTTLS) ?
 	- Même question pour la réception. 
@@ -76,7 +79,7 @@ Les ports utilisés sont le 465 et 993 et donc c'est du TLS implicite :
 
 
 ### Bonus
-On a précisé à Docker de n'utilisé que du TLS implicite ce qui permet d'être chiffrer dès le début de la connexion :
+On a précisé à Docker de n'utiliser que du TLS implicite ce qui permet d'être chiffrer dès le début de la connexion :
 
 ![image](https://github.com/user-attachments/assets/2107fb0e-48bd-4e4b-ac13-c76241a12b45)
 
