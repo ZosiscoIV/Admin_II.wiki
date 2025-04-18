@@ -1,4 +1,9 @@
-# 1) Identifier les biens à protéger
+# 1) Schéma réseau :
+
+![image](https://github.com/user-attachments/assets/902a5942-9638-4fce-979c-29daee4a164d)
+
+
+# 2) Identifier les biens à protéger
 
 ### 1. Exposition directe à Internet  
 **Risques :**  
@@ -49,12 +54,12 @@
   - Des vulnérabilités non corrigées.  
 
 
-# 2) Lister les vulnérabilités et menaces pesant sur ces biens
+# 3) Lister les vulnérabilités et menaces pesant sur ces biens
 
-# 3) Evaluer les risques
+# 4) Evaluer les risques
 
-# 4) Choisir et mettre en oeuvre des contre-mesures pour contrer les risques
+# 5) Choisir et mettre en oeuvre des contre-mesures pour contrer les risques
 
-# 5) Prévoir les risques résiduels et organiser la réaction en cas d’incident (détection, réaction et récupération)
+# 6) Prévoir les risques résiduels et organiser la réaction en cas d’incident (détection, réaction et récupération)
 
-# 6) Evaluer et maintenir les contre-mesures
+# 7) Evaluer et maintenir les contre-mesures
