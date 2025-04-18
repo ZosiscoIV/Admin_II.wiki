@@ -17,7 +17,6 @@
 **Risques :**  
 - Serveur utilisé comme relais de spam (open relay) si mal configuré.  
 - Vol de données si IMAP/SMTP sans chiffrement ou mal sécurisé.  
-- Problèmes de réputation IP : les VPS sont souvent dans des ranges blacklistés par défaut.  
 - Bruteforce sur les comptes mail si aucune protection (fail2ban, rate limit).  
 
 ### 4. Serveur DNS maison  
@@ -33,7 +32,7 @@
 - Pas de filtrage IP, ni limitation d'accès sur des ports sensibles (MySQL 3306, DNS 53 en TCP/UDP).  
 - Absence d’isolation réseau entre services.  
 
-### 6. Chiffrement TLS/SSL ?  
+### 6. Chiffrement TLS/SSL  
 **Risques :**  
 - Si pas de HTTPS ou TLS, les mots de passe et données peuvent être interceptés (MITM).  
 - Si tu utilises des certificats auto-signés, attention aux avertissements dans les navigateurs/clients mail.  
@@ -41,14 +40,11 @@
 
 ### 7. Base de données accessible en réseau  
 **Risques :**  
-- MySQL sur 3306 accessible même localement peut être dangereux si :  
-  - Un autre service est compromis.  
-  - Il n’y a pas de filtrage IP ou de restriction de droits utilisateurs.  
 - Si pas de chiffrement des connexions SQL, risques de sniffing.  
 
 ### 8. Maintenance et mises à jour  
 **Risques :**  
-- Si tu ne mets pas à jour les services régulièrement (Postfix, Dovecot, Bind, Apache/Nginx, PHP...), tu risques :  
+- Si on ne met pas à jour les services régulièrement (Postfix, Dovecot, Bind, Apache/Nginx, PHP...), on risque :  
   - Des exploits publics.  
   - Des vulnérabilités non corrigées.  
 
