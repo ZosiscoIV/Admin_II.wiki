@@ -53,10 +53,42 @@ Tout d'abord il faut protéger l'accès au `fichier de configuration` qui peuven
 
 # 4) Évaluer les risques
 
+| #  | Menace                              | Probabilité | Impact  | Estimation du risque | Contre-mesure                                                                 |
+|----|--------------------------------------|-------------|---------|----------------------|--------------------------------------------------------------------------------|
+| 1  | Exposition directe à Internet        | Forte       | Forte   | Élevée               | Installer un pare-feu, restreindre les ports ouverts, utiliser `fail2ban`     |
+| 2  | Tous les services sur un seul VPS    | Moyenne     | Forte   | Moyenne              | Séparer les services sur différents VPS et sauvegarder les fichiers ailleurs  |
+| 3  | Serveur mail exposé (SMTP/IMAP)      | Forte       | Moyenne | Moyenne              | Mettre en place PGP ou S/MIME pour le chiffrement des mails, utiliser TLS     |
+| 4  | Serveur DNS maison                   | Élevée      | Forte   | Élevée               | Mettre en place un second serveur DNS                                         |
+| 5  | Chiffrement TLS/SSL insuffisant      | Moyenne     | Moyenne | Moyenne              | Mettre en place TLS et HTTPS, renouveler automatiquement les certificats (Certbot) |
+| 6  | Base de données accessible en réseau | Faible      | Moyenne | Moyenne              | Chiffrer les connexions et restreindre l’accès                                |
+| 7  | Maintenance et mises à jour          | Élevée      | Élevée  | Élevée               | Automatiser les mises à jour                                                  |
+
 # 5) Choisir et mettre en œuvre des contre-mesures pour contrer les risques
 
 Premièrement nous avons crées des utilisateurs sans les droits de super user. Nous avons aussi installés et configuré un firewall. Un fail2ban qui va éviter les connexions des bots et les bannir. Nous nous connectons à l'aide de clé ssh propre à chacune de nos machines. Nous mettons régulièrement à jour notre vps et les différents services que nous utilisons.
 
 # 6) Prévoir les risques résiduels et organiser la réaction en cas d’incident (détection, réaction et récupération)
 
+Les risques résiduels sont les menaces que nous n'avons pas identifiées ou pour lesquelles nous n'avons pas mis en place de contre-mesure, comme par exemple les failles zero-day ou les erreurs humaines.
+
+**Détection :**  
+Afin de détecter certaines failles non couvertes, on peut examiner régulièrement les logs des différents services. Cela permettra de surveiller le trafic et d’éviter une intrusion complète dans un service.
+
+**Réaction :**  
+Lorsqu’une faille de sécurité est découverte, il faut faire une analyse complète et isoler le service touché le plus rapidement possible pour limiter les dégâts.
+
+**Récupération :**  
+Afin de tout rétablir correctement, on utilise les différentes backups effectuées. Si nécessaire, on redirige les services sur un autre VPS.
+
+Nous définissons également deux objectifs pour la gestion de crise :
+- **RPO** (Recovery Point Objective) : 1h (perte de données maximale tolérée)
+- **RTO** (Recovery Time Objective) : 2h (temps maximal pour restaurer un service)
+
 # 7) Évaluer et maintenir les contre-mesures
+
+Les contre-mesures doivent être revues régulièrement pour rester efficaces.  
+Pour cela, il est essentiel de :
+- surveiller les services en continu,
+- sauvegarder les données fréquemment,
+- effectuer les mises à jour de sécurité,
+- assurer une maintenance régulière.
