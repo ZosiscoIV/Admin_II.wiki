@@ -1,7 +1,10 @@
 # 1) Schéma réseau :
 
 ![image](https://github.com/user-attachments/assets/902a5942-9638-4fce-979c-29daee4a164d)
-
+Le schéma ci-dessus représente l'infrastructure réseau déployée sur notre VPS, nous avons un pare-feu qui protège les entrées et sorties vers Internet avec certains ports ouverts tels que le 80 et 443(https) pour le service web, le 53 pour le service DNS et 465(SMTP) et 993(IMAP) pour le mail. Notre infrastructure est séparée en trois parties isolées: 
+**DNS :** qui permet de lancer le serveur DNS sur le réseau par défaut avec comme adresse IP : 192.168.240.2
+**WEB :** qui permet de lancer le serveur WEB (nginx)  et le backend PHP sur le réseau dmz_net ce qui isole cette zone exposée d'Internet. PHP communique avec une base de donnée via le réseau db_net.
+**MAIL :** qui permet de lancer le serveur Mail sur le réseau par défaut avec comme adresse IP : 192.168.128.2
 
 # 2) Identifier les biens à protéger
  
@@ -9,7 +12,7 @@ Tout d'abord il faut protéger l'accès au `fichier de configuration` qui peuven
 
 # 3) Lister les vulnérabilités et menaces pesant sur ces biens
 
-### 1. Exposition directe à Internet  
+### 1. Exposition directe à Internet   
 **Risques :**  
 - Attaques par force brute (SMTP, IMAP, SSH, etc.).  
 - Scans de ports automatisés par des bots.  
