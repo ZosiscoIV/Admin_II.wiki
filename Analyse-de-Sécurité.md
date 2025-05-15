@@ -108,20 +108,22 @@ Les utilisateurs crées pour l'administration ne disposent pas des droits de sup
 
 # 6) Prévoir les risques résiduels et organiser la réaction en cas d’incident (détection, réaction et récupération)
 
-Les risques résiduels sont les menaces que nous n'avons pas identifiées ou pour lesquelles nous n'avons pas mis en place de contre-mesure, comme par exemple les failles zero-day ou les erreurs humaines.
+Les risques résiduels sont les menaces que nous n'avons pas identifiées ou pour lesquelles nous n'avons pas mis en place de contre-mesure, comme par exemple les failles zero-day qui sont les vulnérabilités inconnues ou non corrigée, ou  les erreurs humaines qui peuvent venir dû à une mauvaise manipulation ou configuration. Dans le pire des cas, on peut aussi avoir une panne du VPS.
 
 **Détection :**  
-Afin de détecter certaines failles non couvertes, on peut examiner régulièrement les logs des différents services. Cela permettra de surveiller le trafic et d’éviter une intrusion complète dans un service.
+Afin de détecter certaines failles non couvertes, on peut examiner régulièrement les logs des différents services. Cela permettra de surveiller le trafic et d’éviter une intrusion complète dans un service. Nous utilisons donc le fail2ban pour repérer tout comportement suspect, comme les successions de tentatives de connexion en bannissant pendant un moment ces IPs. En complément, on peut vérifier les logs des différents conteneurs.
 
 **Réaction :**  
-Lorsqu’une faille de sécurité est découverte, il faut faire une analyse complète et isoler le service touché le plus rapidement possible pour limiter les dégâts.
+Lorsqu’une faille de sécurité est découverte, il faut faire une analyse complète et isoler le service touché le plus rapidement possible pour limiter les dégâts. Si nécessaire, le conteneur concerné est arrêté, les ports sont bloqués ou un redéploiement est envisagé.
 
 **Récupération :**  
-Afin de tout rétablir correctement, on utilise les différentes backups effectuées. Si nécessaire, on redirige les services sur un autre VPS.
+Afin de rétablir correctement la situation, on utilise les différentes sauvegardes effectuées. Pour la base de données, une backup est générée avec mysqldump. D'autres fichiers critiques sont enregistrés ailleurs que dans le VPS à l'aide de git. On prend le temps de documenter toutes les étapes nécessaires pour restaurer l'état fonctionnel des différents services, ce qui permettra de relancer rapidement une partie de notre infrastructure. Si nécessaire, on redirige les services sur un autre VPS en attendant que celui-ci soit à nouveau opérationnel.
 
 Nous définissons également deux objectifs pour la gestion de crise :
-- **RPO** (Recovery Point Objective) : 1h (perte de données maximale tolérée)
-- **RTO** (Recovery Time Objective) : 2h (temps maximal pour restaurer un service)
+- **RPO** (Recovery Point Objective) : 4h. Cela représente la perte de données maximale tolérée et ce seuil est cohérent avec la fréquence des sauvegarde.
+- **RTO** (Recovery Time Objective) : 8h. C'est temps maximal pour restaurer un service complètement.
+
+Ces objectifs ont été choisis en fonction de nos capacités techniques actuelles et du temps que nous pouvons y consacrer. Grâce à l’utilisation de Docker et à la centralisation des fichiers de configuration, nous pouvons remettre un service en place rapidement si une défaillance devait survenir.
 
 # 7) Évaluer et maintenir les contre-mesures
 
