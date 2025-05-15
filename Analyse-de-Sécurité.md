@@ -35,26 +35,30 @@ Enfin, le service mail ne doit pas donner accès aux clés privées des signatur
 - Attaques par force brute (SMTP, IMAP, SSH, etc.).  
 - Scans de ports automatisés par des bots.  
 - Exploitations de failles connues (ex : WordPress, PHPMyAdmin, Postfix non à jour, etc.).  
-- Accès au DNS pouvant être tenté pour empoisonnement de cache ou analyse d’infrastructure.  
+- Empoisonnement de cache DNS ou reconnaissance d'infrastructure via le service DNS.
 
 ### 2. Tous les services sur un seul VPS  
 **Risques :**  
 - Aucune isolation : si un service (ex: le site PHP) est compromis, l'attaquant pourrait atteindre la base de données, le mail, ou le DNS.  
-- Partage de ressources (CPU/RAM) : surcharge possible si un service est mal configuré ou attaqué (ex: DoS sur le serveur mail => site web ralenti).  
-- Une faille sur un container ou un service peut compromettre tout le VPS.  
+- Partage de ressources (CPU/RAM) : surcharge possible si un service est mal configuré ou attaqué (ex: DoS sur le serveur mail => VPS ralenti).  
+- Une faille sur un container ou un service peut compromettre tout le VPS.
+- si les journaux ne sont pas surveillés, il sera difficile de détecter une attaque.
 
 ### 3. Serveur mail exposé (SMTP/IMAP)  
 **Risques :**  
 - Serveur utilisé comme relais de spam (open relay) si mal configuré.  
 - Vol de données si IMAP/SMTP sans chiffrement ou mal sécurisé.  
-- Bruteforce sur les comptes mail si aucune protection (fail2ban, rate limit).  
+- Bruteforce sur les comptes mail si aucune protection (fail2ban, rate limit).
+- Accès non autorisé aux clés privées DKIM et TLS si les permissions ne sont pas strictes.
+- Mauvaise séparation entre TLS implicite et explicite = incompatibilités avec les clients.
 
 ### 4. Serveur DNS maison  
 **Risques :**  
 - Erreurs de configuration = DNS qui sert mal les zones, provoque une indisponibilité des mails ou du site.  
 - Pas de redondance : un seul DNS = single point of failure.  
 - Attaques DDoS via amplification si serveur mal protégé.  
-- Zone Transfer autorisé par erreur = fuite d'infos sur l’architecture (zone enumeration).  
+- Zone Transfer autorisé par erreur = fuite d'infos sur l’architecture (zone enumeration).
+- DNSSEC non activé = vulnérable au spoofing DNS ou à l'empoisonnement de cache.
 
 ### 5. Chiffrement TLS/SSL  
 **Risques :**  
@@ -64,13 +68,23 @@ Enfin, le service mail ne doit pas donner accès aux clés privées des signatur
 
 ### 6. Base de données accessible en réseau  
 **Risques :**  
-- Si pas de chiffrement des connexions SQL, risques de sniffing.  
+- Si pas de chiffrement des connexions SQL, risques de sniffing. 
+- Manque de restriction des droits utilisateurs dans MySQL
+- Fichier .env contenant des identifiants en clair.
+- Port de la DB laissé ouvert à toutes les IPs.
 
 ### 7. Maintenance et mises à jour  
 **Risques :**  
 - Si on ne met pas à jour les services régulièrement (Postfix, Dovecot, Bind, Apache/Nginx, PHP...), on risque :  
   - Des exploits publics.  
   - Des vulnérabilités non corrigées.
+- si conteneur non mis à jours, on utilises des images de versions obsolètes.
+### 8. Vulnérabilité OS
+**Risques :**
+- Risque si le système d'exploitation du VPS n'est pas à jour.
+- Si pas d'utilisation de clé SSH, l'accès root est mal protégé.
+- Absence de pare-feu (UFW, iptables)
+- Logs du système non surveillés, impossible de détecter les intrusions.
 
 # 4) Évaluer les risques
 
