@@ -1,6 +1,7 @@
 # 1) Schéma réseau :
 
 ![image](https://github.com/user-attachments/assets/902a5942-9638-4fce-979c-29daee4a164d)
+
 Le schéma ci-dessus représente l'infrastructure réseau déployée sur notre VPS, nous avons un pare-feu qui protège les entrées et sorties vers Internet avec certains ports ouverts tels que le 80 et 443(https) pour le service web, le 53 pour le service DNS et 465(SMTP) et 993(IMAP) pour le mail. Notre infrastructure est séparée en trois parties isolées: 
 
 - **DNS :** qui permet de lancer le serveur DNS sur le réseau par défaut avec comme adresse IP : 192.168.240.2
@@ -10,8 +11,22 @@ Le schéma ci-dessus représente l'infrastructure réseau déployée sur notre V
 - **MAIL :** qui permet de lancer le serveur Mail sur le réseau par défaut avec comme adresse IP : 192.168.128.2
 
 # 2) Identifier les biens à protéger
- 
-Tout d'abord il faut protéger l'accès au `fichier de configuration` qui peuvent contenir des informations sensibles et/ou privés. Il faut aussi faire attention au `ficher de log` et fichier qui contiennent des clés ssh privées. Vu que nous avons un site web avec une base de données nous devons aussi limiter l'accès à `la base de donnée` et au `Docker`. Il faut aussi protéger l'accès au `serveur mail` pour qu'on ne puisse pas récupérer les informations des différentes adresses mails. Le `DNS` doit absolument être protégé car il peut crée une multitude de faille.
+
+Dans notre infrastructure, certains biens critiques doivent être protégé.
+
+Tout d'abord, il est essentiel de protéger le VPS. Il héberge l’ensemble des conteneurs Docker et contient des fichiers essentiels. Par exemple les fichiers de configuration système qui peuvent contenir des informations sensibles et/ou privées. On a aussi le fichier qui contient les clés SSH privées qui permettent l'accès distant au serveur. Il faut aussi faire attention au fichier de log qui peut contenir des informations sur la structure du système ou des failles non résolues.
+
+Ensuite, il y a différents conteneurs Docker déployés pour assurer les services de l’infrastructure. 
+
+Le service DNS gérant les zones DNS, celles-ci doivent être correctement restreintes afin d'éviter des redirections malveillantes comme les attaques DNS spoofing.
+
+Le service web est aussi très important étant donné qu'il est directement exposé à Internet via HTTP et HTTPS. Il contient aussi différents fichiers de configurations tels que les certificats TLS ne doivent pas venir à être divulgués. Comme il est connecté à Internet, on doit faire attention aux différentes attaques potentielles sur HTTP/HTTPS.
+
+Le conteneur PHP communiquant avec la base de données doit éviter que les injections SQL soient possibles ou qu'on ait accès à des données sensibles.
+Les données présentes dans la base de données doivent être sécurisées pour éviter toute perte de données ou copie. Les fichiers de configuration contenant les mots de passe ne doivent jamais être accessibles.
+
+Enfin, le service mail ne doit pas donner accès aux clés privées des signatures DKIM ainsi que pour le chiffrement TLS. Il faut aussi veiller à ce qu'on ne puisse pas récupérer les informations des différentes adresses mails et donc usurper l'identité de quelqu'un d'autre.
+
 
 # 3) Lister les vulnérabilités et menaces pesant sur ces biens
 
