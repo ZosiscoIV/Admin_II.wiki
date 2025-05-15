@@ -100,7 +100,11 @@ Enfin, le service mail ne doit pas donner accès aux clés privées des signatur
 | 8  | Journaux non surveillé         | Moyenne      | Moyenne  | Moyenne               | Mise en place d'un système de log et alertes(Fail2ban)                                                  |
 # 5) Choisir et mettre en œuvre des contre-mesures pour contrer les risques
 
-Premièrement nous avons crées des utilisateurs sans les droits de super user. Nous avons aussi installés et configuré un firewall. Un fail2ban qui va éviter les connexions des bots et les bannir. Nous nous connectons à l'aide de clé ssh propre à chacune de nos machines. Nous mettons régulièrement à jour notre vps et les différents services que nous utilisons.
+Afin de réduire les risques identifiés, nous avons appliqué plusieurs mesures de sécurité.
+
+Chaque membre du groupe se connecte à partir d'une clé SSH personnelle sans utiliser de mot de passe. De plus, le port SSH qui est par défaut a été modifier et on a restrient le VPS par un pare-feu pour éviter las attaques par force brute. Au niveau du pare-feu seulement les ports essentiels sont ouverts (HTTP/HTTPS, DNS, SMTP/IMAP). En cas de tentative d’accès répétée ou suspecte, l’adresse IP est automatiquement bannie pour une durée déterminée par le service fail2ban.
+Les utilisateurs crées pour l'administration ne disposent pas des droits de super user. Nous mettons régulièrement à jour notre VPS et les différents services que nous utilisons afin de corriger les éventuelles vulnérabilités connues. Tous les services exposés utilisent TLS, HTTPS pour le web, SMTPS/IMAPS pour les mails. On a mis en place des certificats gérés et renouveler automatiquement avec Cerbot pour éviter les expirations. Les journaux systèmes sont surveillés afin de détecter toute anomalie ou tentative d'intrusion.
+
 
 # 6) Prévoir les risques résiduels et organiser la réaction en cas d’incident (détection, réaction et récupération)
 
