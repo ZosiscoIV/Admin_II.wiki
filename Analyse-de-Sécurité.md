@@ -90,14 +90,14 @@ Enfin, le service mail ne doit pas donner accès aux clés privées des signatur
 
 | #  | Menace                              | Probabilité | Impact  | Estimation du risque | Contre-mesure                                                                 |
 |----|--------------------------------------|-------------|---------|----------------------|--------------------------------------------------------------------------------|
-| 1  | Exposition directe à Internet        | Forte       | Forte   | Élevée               | Installer un pare-feu, restreindre les ports ouverts, utiliser `fail2ban`     |
-| 2  | Tous les services sur un seul VPS    | Moyenne     | Forte   | Moyenne              | Séparer les services sur différents VPS et sauvegarder les fichiers ailleurs  |
-| 3  | Serveur mail exposé (SMTP/IMAP)      | Forte       | Moyenne | Moyenne              | Mettre en place PGP ou S/MIME pour le chiffrement des mails, utiliser TLS     |
-| 4  | Serveur DNS maison                   | Élevée      | Forte   | Élevée               | Mettre en place un second serveur DNS                                         |
-| 5  | Chiffrement TLS/SSL insuffisant      | Moyenne     | Moyenne | Moyenne              | Mettre en place TLS et HTTPS, renouveler automatiquement les certificats (Certbot) |
-| 6  | Base de données accessible en réseau | Faible      | Moyenne | Moyenne              | Chiffrer les connexions et restreindre l’accès                                |
-| 7  | Maintenance et mises à jour          | Élevée      | Élevée  | Élevée               | Automatiser les mises à jour                                                  |
-
+| 1  | Exposition directe à Internet        | Forte       | Forte   | Élevée               | Installer un pare-feu(UFW), restreindre les ports ouverts, utiliser `fail2ban`     |
+| 2  | Tous les services sur un seul VPS    | Moyenne     | Forte   |  Élevée             | Séparer les services sur différents VPS, monitoring sauvegarder les fichiers ailleurs  |
+| 3  | Serveur mail exposé (SMTP/IMAP)      | Forte       | Moyenne | Élevée              | Mettre en place PGP ou S/MIME pour le chiffrement des mails, utiliser TLS (implicite/explicite), analyser des logs, désactiver open relay     |
+| 4  | Serveur DNS maison                   | Élevée      | Forte   | Élevée               | Mettre en place un second serveur DNS, activer DNSSEC, restreindre les IPs autorisées                                         |
+| 5  | Chiffrement TLS/SSL insuffisant      | Moyenne     | Moyenne | Moyenne              | Mettre en place TLS et HTTPS, renouveler automatiquement les certificats (Certbot), vérifier les dates d'expiration |
+| 6  | Base de données accessible en réseau | Faible      | Moyenne | Moyenne              | Chiffrer les connexions, restreindre l’accès (IP et privilèges), identifiants dans .env chiffré                                |
+| 7  | Maintenance et mises à jour          | Élevée      | Élevée  | Élevée               | Automatiser les mises à jour pour l'OS, des services et conteneurs, vérification régulière des mise à jour                                                |
+| 8  | Journaux non surveillé         | Moyenne      | Moyenne  | Moyenne               | Mise en place d'un système de log et alertes(Fail2ban)                                                  |
 # 5) Choisir et mettre en œuvre des contre-mesures pour contrer les risques
 
 Premièrement nous avons crées des utilisateurs sans les droits de super user. Nous avons aussi installés et configuré un firewall. Un fail2ban qui va éviter les connexions des bots et les bannir. Nous nous connectons à l'aide de clé ssh propre à chacune de nos machines. Nous mettons régulièrement à jour notre vps et les différents services que nous utilisons.
