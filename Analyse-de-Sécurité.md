@@ -129,7 +129,7 @@ Ces objectifs ont été choisis en fonction de nos capacités techniques actuell
 
 Les contre-mesures doivent être revues régulièrement pour rester efficaces.  
 Pour cela, il est essentiel de :
-- surveiller les services en continu,
-- sauvegarder les données fréquemment,
-- effectuer les mises à jour de sécurité,
-- assurer une maintenance régulière.
+- surveiller les services en continu en consultant les journaux système. Cela permet de détecter rapidement les problèmes et de s'assurer que les protections réagissent comme prévu.
+- sauvegarder les données fréquemment et vérifier que les sauvegardes soit utilisables c'est-à-dire qu’une restauration fonctionne correctement et que les données n'ont pas été corrompues.
+- effectuer les mises à jour de sécurité. On vérifie que les services redémarrent correctement après les mises à jour, afin d’éviter une interruption involontaire.
+- assurer une maintenance régulière. Par exemple, vérifier que Fail2ban bloque bien une IP après plusieurs tentatives, ou s’assurer que les certificats TLS sont bien renouvelés automatiquement.
